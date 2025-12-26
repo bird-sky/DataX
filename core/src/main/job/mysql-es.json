@@ -1,0 +1,96 @@
+{
+  "job": {
+    "setting": {
+      "speed": {
+        "channel": 5
+      },
+      "errorLimit": {
+        "record": 0
+      }
+    },
+    "content": [
+      {
+        "reader": {
+          "name": "mysqlreader",
+          "parameter": {
+            "username": "root",
+            "password": "123456",
+            "column": [],
+            "splitPk": "id",
+            "connection": [
+              {
+                "querySql": [
+                  "select id ,`id`, `username`,`sex`, `email`,`phone`,`remark`, create_time,update_time from users "
+                ],
+                "jdbcUrl": [
+                  "jdbc:mysql://192.168.140.190:3306/stock_sys?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8"
+                ]
+              }
+            ]
+          }
+        },
+        "writer": {
+          "name": "elasticsearchwriter",
+          "parameter": {
+            "endpoint": "http://192.168.140.190:9200",
+            "accessId": "",
+            "accessKey": "",
+            "index": "user",
+            "dynamic": true,
+            "cleanup": false,
+            "settings": {
+              "index": {
+                "number_of_shards": 1,
+                "number_of_replicas": 0
+              }
+            },
+            "discovery": false,
+            "batchSize": 1000,
+            "splitter": ",",
+            "column": [
+              {
+                "name": "_id",
+                "type": "id"
+              },
+              {
+                "name": "id",
+                "type": "keyword"
+              },
+              {
+                "name": "username",
+                "type": "text"
+              },
+              {
+                "name": "sex",
+                "type": "keyword"
+              },
+              {
+                "name": "email",
+                "type": "text"
+              },
+              {
+                "name": "phone",
+                "type": "text"
+              },
+              {
+                "name": "remark",
+                "type": "text",
+                "index": "false"
+              },
+              {
+                "name": "createTime",
+                "type": "date",
+                "format": "yyyy-MM-dd HH:mm:ss"
+              },
+              {
+                "name": "updateTime",
+                "type": "date",
+                "format": "yyyy-MM-dd HH:mm:ss"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

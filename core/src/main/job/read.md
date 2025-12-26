@@ -1,0 +1,2 @@
+-Ddatax.home=D:\dataX\core\target\datax
+-mode standalone -jobid -1 -job D:\dataX\core\target\datax\job\mysql.json
